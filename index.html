@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101411" />
+    <meta
+      name="description"
+      content="Explore Aethelgard, a handcrafted pixel-art RPG. Discover four realms, master turn-based combat, and write your own legend."
+    />
+    <title>Aethelgard — Your adventure awaits</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171d17'/%3E%3Ctext x='7' y='25' font-size='26' fill='%23c8a66a'%3EA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles/utilities.generated.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
+      <defs>
+        <symbol id="i-sword" viewBox="0 0 24 24">
+          <path d="m15 3 6-1-1 6L9 19l-4-4L15 3Z" />
+          <path d="m3 13 8 8M3 21l4-4" />
+        </symbol>
+        <symbol id="i-compass" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m16 8-2 6-6 2 2-6 6-2Z" />
+        </symbol>
+        <symbol id="i-bag" viewBox="0 0 24 24">
+          <rect x="5" y="7" width="14" height="14" rx="3" />
+          <path d="M9 7V5a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3" />
+        </symbol>
+        <symbol id="i-map" viewBox="0 0 24 24">
+          <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6ZM9 3v15M15 6v15" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1ZM12 5v15"
+          />
+        </symbol>
+        <symbol id="i-skull" viewBox="0 0 24 24">
+          <path d="M8 18H6v-4a8 8 0 1 1 12 0v4h-2v3H8v-3Z" />
+          <circle cx="8.5" cy="10" r="1.5" />
+          <circle cx="15.5" cy="10" r="1.5" />
+          <path d="m11 15 1-2 1 2M12 18v3" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" />
+        </symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24">
+          <path
+            d="m11 4-6 5H2v6h3l6 5V4ZM15 8a6 6 0 0 1 0 8M18 4a11 11 0 0 1 0 16"
+          />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path d="M4 3h14l3 3v15H3V3h1ZM7 3v6h10V3M7 21v-8h10v8" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="m12 3 8 3v6c0 6-8 10-8 10S4 18 4 12V6l8-3Z" />
+          <path d="m9 12 2 2 4-5" />
+        </symbol>
+        <symbol id="i-flask" viewBox="0 0 24 24">
+          <path
+            d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L14 9V3M7 15h10"
+          />
+        </symbol>
+        <symbol id="i-fire" viewBox="0 0 24 24">
+          <path
+            d="M13 2c2 7-5 8-2 12 2-1 3-3 3-5 8 8 5 13-2 13S1 16 7 9c0 3 1 4 2 4-2-6 4-7 4-11Z"
+          />
+        </symbol>
+        <symbol id="i-coin" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v12" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4L19 6" />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24">
+          <path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" />
+        </symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24">
+          <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5" />
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 8a3 3 0 1 1 4 3c-1 1-1 2-1 3M12 17h.01" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Aethelgard home"
+        ><div class="brand-mark">
+          <svg class="icon" aria-hidden="true"><use href="#i-sword" /></svg>
+        </div>
+        <div>
+          <span class="brand-eyebrow">CHRONICLES OF</span
+          ><span class="brand-name"
+            >Aethelgard<span class="brand-dot">.</span></span
+          >
+        </div></a
+      >
+      <div class="header-middle">
+        <span class="status-dot"></span> A world waiting to be discovered
+      </div>
+      <div class="header-actions">
+        <span class="edition">THE ADVENTURER’S EDITION</span
+        ><span class="header-divider"></span
+        ><button
+          class="icon-button"
+          onclick="game.toggleMute()"
+          title="Toggle sound (M)"
+          aria-label="Toggle sound"
+        >
+          <span id="mute-icon"
+            ><svg class="icon" aria-hidden="true"><use href="#i-sound" /></svg
+          ></span></button
+        ><button
+          class="icon-button"
+          onclick="game.openHelp()"
+          title="How to play"
+          aria-label="How to play"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-help" /></svg>
+        </button>
+      </div>
+    </header>
+    <div class="page-shell">
+      <nav class="main-nav" aria-label="Game navigation">
+        <div class="nav-links">
+          <button
+            class="nav-link active"
+            data-nav="adventure"
+            onclick="game.closeModals()"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg
+            ><span>Adventure</span>
+          </button>
+          <button
+            class="nav-link"
+            data-nav="inventory"
+            onclick="game.toggleInventoryModal()"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg
+            ><span>Inventory</span><kbd>I</kbd>
+          </button>
+          <button
+            class="nav-link"
+            data-nav="world"
+            onclick="game.openWorldMap()"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-map" /></svg
+            ><span>World map</span>
+          </button>
+          <button
+            class="nav-link"
+            data-nav="journal"
+            onclick="game.toggleQuestModal()"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg
+            ><span>Quest journal</span><span class="nav-count">2</span>
+          </button>
+          <button class="nav-link" data-nav="codex" onclick="game.openCodex()">
+            <svg class="icon" aria-hidden="true"><use href="#i-skull" /></svg
+            ><span>Bestiary</span>
+          </button>
+        </div>
+        <div class="nav-save">
+          <span class="status-dot"></span
+          ><span id="save-status" role="status">Autosave enabled</span>
+        </div>
+      </nav>
+      <section class="page-intro">
+        <div>
+          <div class="eyebrow">YOUR JOURNEY, YOUR LEGEND</div>
+          <h1>The adventure continues<span>.</span></h1>
+          <p>Beyond the familiar, a whole world awaits.</p>
+        </div>
+        <div class="chapter-tag">
+          <div class="chapter-emblem">
+            <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
+          </div>
+          <div>
+            <span class="eyebrow">CHAPTER I</span
+            ><span class="chapter-title">The gathering shadow</span>
+          </div>
+        </div>
+      </section>
+      <div class="adventure-layout">
+        <aside class="hero-column">
+          <section class="panel hero-panel">
+            <div class="panel-label">
+              YOUR CHARACTER <span class="tiny-diamond">◆</span>
+            </div>
+            <div class="portrait-scene">
+              <div class="portrait-ring"></div>
+              <canvas
+                id="hero-portrait"
+                width="128"
+                height="128"
+                aria-label="Aiden, your hero"
+              ></canvas
+              ><span class="portrait-spark s1">✦</span
+              ><span class="portrait-spark s2">✧</span>
+              <div class="level-badge" id="hero-level-badge">LV. 1</div>
+            </div>
+            <h2 id="hud-player-name">Aiden</h2>
+            <div class="hero-class">Wanderer <span>·</span> Sunbound</div>
+            <div class="hero-resources">
+              <div class="resource-heading">
+                <span><i class="resource-dot hp"></i>Health</span
+                ><span id="hud-hp-text">110 / 110</span>
+              </div>
+              <div class="resource-track">
+                <div
+                  id="hud-hp-bar"
+                  class="resource-fill hp"
+                  style="width: 100%"
+                ></div>
+              </div>
+              <div class="resource-heading">
+                <span><i class="resource-dot mp"></i>Mana</span
+                ><span id="hud-mp-text">50 / 50</span>
+              </div>
+              <div class="resource-track">
+                <div
+                  id="hud-mp-bar"
+                  class="resource-fill mp"
+                  style="width: 100%"
+                ></div>
+              </div>
+              <div class="resource-heading">
+                <span><i class="resource-dot xp"></i>Experience</span
+                ><span id="hud-exp-text">0 / 60</span>
+              </div>
+              <div class="resource-track thin">
+                <div
+                  id="hud-exp-bar"
+                  class="resource-fill xp"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <div id="hud-player-level" class="next-level">
+                Level 1 · 60 XP to next level
+              </div>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-sword" /></svg
+                ><strong id="stat-atk">22</strong><span>ATTACK</span>
+              </div>
+              <div>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-shield" /></svg
+                ><strong id="stat-def">14</strong><span>DEFENSE</span>
+              </div>
+              <div>
+                <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg
+                ><strong id="stat-mag">12</strong><span>MAGIC</span>
+              </div>
+            </div>
+            <div class="gold-wallet">
+              <svg class="icon" aria-hidden="true"><use href="#i-coin" /></svg
+              ><span>Gold pouch</span><strong id="hud-gold">25 G</strong>
+            </div>
+            <button
+              class="secondary-button equipment-button"
+              onclick="game.toggleInventoryModal()"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg>
+              Manage equipment
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-chevron" />
+              </svg>
+            </button>
+          </section>
+          <section class="trail-note">
+            <span class="note-icon"
+              ><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg
+            ></span>
+            <div>
+              <h3>A traveler’s wisdom</h3>
+              <p id="travel-tip">
+                Speak to the Elder. Even the greatest journeys begin with a
+                conversation.
+              </p>
+            </div>
+          </section>
+        </aside>
+        <section class="journey-column" id="game-container">
+          <div class="world-frame">
+            <div class="location-bar">
+              <div class="location-name">
+                <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
+                <h2 id="location-name">Oakhaven Village</h2>
+                <span id="area-badge" class="area-badge">SAFE HAVEN</span>
+              </div>
+              <div class="location-tools">
+                <span id="location-coords">11, 10</span
+                ><button
+                  class="icon-button"
+                  onclick="game.toggleFullscreen()"
+                  title="Expand game"
+                  aria-label="Expand game"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <main id="canvas-wrapper">
+              <canvas
+                id="gameCanvas"
+                width="768"
+                height="512"
+                aria-label="Playable RPG world. Use WASD or arrow keys to move and E to interact."
+              ></canvas>
+              <div class="world-overlay-label">
+                <span class="status-dot"></span
+                ><span id="world-area-label">OAKHAVEN · THE GREENLANDS</span>
+              </div>
+              <div class="world-compass">
+                <span>N</span
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-compass" />
+                </svg>
+              </div>
+              <!-- BATTLE OVERLAY -->
+              <div
+                id="battle-screen"
+                class="hidden absolute inset-0 bg-slate-950/95 flex flex-col justify-between p-4 z-40"
+              >
+                <!-- Top combatant cards -->
+                <div class="battle-hud flex justify-between items-start gap-4">
+                  <!-- Enemy Card -->
+                  <div
+                    class="battle-card bg-slate-900/90 border border-slate-700 rounded-md p-3 min-w-[200px] shadow-lg"
+                  >
+                    <div
+                      id="battle-enemy-name"
+                      class="font-bold text-rose-400 text-sm mb-1"
+                    >
+                      Forest Slime
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[10px] text-slate-400 font-mono"
+                        >HP</span
+                      >
+                      <div
+                        class="w-32 h-2.5 bg-slate-800 rounded relative overflow-hidden border border-slate-700"
+                      >
+                        <div
+                          id="battle-enemy-hp-bar"
+                          class="h-full bg-rose-600 transition-all duration-300"
+                          style="width: 100%"
+                        ></div>
+                      </div>
+                      <span
+                        id="battle-enemy-hp-text"
+                        class="text-[10px] font-mono text-slate-300"
+                        >38/38</span
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Player Combat Card -->
+                  <div
+                    class="battle-card bg-slate-900/90 border border-slate-700 rounded-md p-3 min-w-[200px] shadow-lg text-right"
+                  >
+                    <div class="flex justify-end items-center gap-2 mb-1">
+                      <span
+                        id="battle-player-name"
+                        class="font-bold text-amber-300 text-sm"
+                        >Aiden</span
+                      >
+                      <span
+                        id="battle-player-level"
+                        class="text-[11px] text-slate-400 font-mono"
+                        >Lv. 1</span
+                      >
+                    </div>
+                    <div class="flex justify-end items-center gap-2 mb-1">
+                      <span class="text-[10px] text-slate-400 font-mono"
+                        >HP</span
+                      >
+                      <div
+                        class="w-32 h-2.5 bg-slate-800 rounded relative overflow-hidden border border-slate-700"
+                      >
+                        <div
+                          id="battle-player-hp-bar"
+                          class="h-full bg-rose-500 transition-all duration-300"
+                          style="width: 100%"
+                        ></div>
+                      </div>
+                      <span
+                        id="battle-player-hp-text"
+                        class="text-[10px] font-mono text-slate-300"
+                        >100/100</span
+                      >
+                    </div>
+                    <div class="flex justify-end items-center gap-2">
+                      <span class="text-[10px] text-slate-400 font-mono"
+                        >MP</span
+                      >
+                      <div
+                        class="w-28 h-2 bg-slate-800 rounded relative overflow-hidden border border-slate-700"
+                      >
+                        <div
+                          id="battle-player-mp-bar"
+                          class="h-full bg-sky-500 transition-all duration-300"
+                          style="width: 100%"
+                        ></div>
+                      </div>
+                      <span
+                        id="battle-player-mp-text"
+                        class="text-[10px] font-mono text-slate-300"
+                        >50/50</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom combat console & command menu -->
+                <div
+                  class="battle-bottom-pane grid grid-cols-1 md:grid-cols-2 gap-3 h-44 bg-slate-900/95 border border-slate-700 rounded-lg p-3"
+                >
+                  <div
+                    id="battle-log"
+                    class="overflow-y-auto font-mono text-xs p-1 space-y-1 border-r border-slate-800 pr-2"
+                  >
+                    <!-- Battle messages injected dynamically -->
+                  </div>
+                  <div
+                    id="battle-commands"
+                    class="grid grid-cols-2 gap-2 content-center"
+                  >
+                    <!-- Action buttons injected dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- DIALOG MODAL -->
+              <div id="dialog-modal" class="modal-overlay hidden">
+                <div
+                  class="modal-window max-w-lg w-full bg-slate-900 border-2 border-amber-500/80 rounded-lg shadow-2xl p-4"
+                >
+                  <div id="dialog-box" class="flex gap-4 items-start">
+                    <canvas
+                      id="dialog-portrait"
+                      width="48"
+                      height="48"
+                      class="w-12 h-12 bg-slate-950 border border-slate-700 rounded flex-shrink-0"
+                    ></canvas>
+                    <div id="dialog-content" class="flex-1">
+                      <div
+                        id="dialog-speaker"
+                        class="font-bold text-amber-400 text-sm mb-1.5"
+                      >
+                        Elder Raymond
+                      </div>
+                      <div
+                        id="dialog-text"
+                        class="text-xs text-slate-200 leading-relaxed mb-4"
+                      >
+                        ...
+                      </div>
+                      <div
+                        id="dialog-buttons"
+                        class="flex flex-wrap gap-2 justify-end"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- INVENTORY MODAL -->
+              <div id="inventory-modal" class="modal-overlay hidden">
+                <div
+                  class="modal-window max-w-xl w-full bg-slate-900 border border-slate-700 rounded-lg shadow-2xl flex flex-col max-h-[85vh]"
+                >
+                  <div
+                    class="modal-header bg-slate-950 px-4 py-3 border-b border-slate-800 flex justify-between items-center text-amber-400 font-bold text-sm"
+                  >
+                    <span>Inventory & equipment</span>
+                    <button
+                      onclick="game.closeModals()"
+                      class="text-slate-400 hover:text-white text-base"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div class="modal-body p-4 overflow-y-auto space-y-4">
+                    <!-- Stat breakdown -->
+                    <div
+                      class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950 p-3 rounded border border-slate-800 text-xs"
+                    >
+                      <div>
+                        <span class="text-slate-400">Hero:</span>
+                        <span id="inv-stat-name" class="font-bold text-white"
+                          >Aiden</span
+                        >
+                      </div>
+                      <div>
+                        <span class="text-slate-400">Rank:</span>
+                        <span
+                          id="inv-stat-level"
+                          class="font-bold text-amber-400"
+                          >Lv. 1</span
+                        >
+                      </div>
+                      <div>
+                        <span class="text-slate-400">Attack:</span>
+                        <span id="inv-stat-atk" class="font-mono text-rose-300"
+                          >14</span
+                        >
+                      </div>
+                      <div>
+                        <span class="text-slate-400">Defense:</span>
+                        <span id="inv-stat-def" class="font-mono text-sky-300"
+                          >8</span
+                        >
+                      </div>
+                      <div>
+                        <span class="text-slate-400">Magic:</span>
+                        <span
+                          id="inv-stat-mag"
+                          class="font-mono text-purple-300"
+                          >12</span
+                        >
+                      </div>
+                      <div>
+                        <span class="text-slate-400">Gold:</span>
+                        <span
+                          id="inv-stat-gold"
+                          class="font-mono text-amber-400 font-bold"
+                          >25 G</span
+                        >
+                      </div>
+                      <div>
+                        <span class="text-slate-400">HP:</span>
+                        <span id="inv-stat-hp" class="font-mono text-rose-400"
+                          >100/100</span
+                        >
+                      </div>
+                      <div>
+                        <span class="text-slate-400">MP:</span>
+                        <span id="inv-stat-mp" class="font-mono text-sky-300"
+                          >50/50</span
+                        >
+                      </div>
+                      <div>
+                        <span class="text-slate-400">EXP:</span>
+                        <span id="inv-stat-exp" class="font-mono text-slate-300"
+                          >0/60</span
+                        >
+                      </div>
+                    </div>
+
+                    <!-- Equipment Section -->
+                    <div>
+                      <h4
+                        class="text-xs font-bold text-amber-400 mb-2 uppercase tracking-wide"
+                      >
+                        Equipped Gear
+                      </h4>
+                      <div
+                        id="inv-equipment-slots"
+                        class="grid grid-cols-1 sm:grid-cols-2 gap-2"
+                      ></div>
+                    </div>
+
+                    <!-- Bag Items Section -->
+                    <div>
+                      <h4
+                        class="text-xs font-bold text-amber-400 mb-2 uppercase tracking-wide"
+                      >
+                        Bag Items
+                      </h4>
+                      <div
+                        id="inv-bag-items"
+                        class="space-y-1.5 max-h-48 overflow-y-auto pr-1"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SHOP MODAL -->
+              <div id="shop-modal" class="modal-overlay hidden">
+                <div
+                  class="modal-window max-w-lg w-full bg-slate-900 border border-slate-700 rounded-lg shadow-2xl flex flex-col max-h-[85vh]"
+                >
+                  <div
+                    class="modal-header bg-slate-950 px-4 py-3 border-b border-slate-800 flex justify-between items-center text-amber-400 font-bold text-sm"
+                  >
+                    <span id="shop-title">Village Merchant</span>
+                    <div class="flex items-center gap-3">
+                      <span
+                        id="shop-gold-display"
+                        class="font-mono text-amber-300 text-xs"
+                        >50 G</span
+                      >
+                      <button
+                        onclick="game.closeModals()"
+                        class="text-slate-400 hover:text-white text-base"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                  <div class="modal-body p-4 overflow-y-auto">
+                    <div id="shop-item-list" class="space-y-2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- QUEST LOG MODAL -->
+              <div id="quest-modal" class="modal-overlay hidden">
+                <div
+                  class="modal-window max-w-md w-full bg-slate-900 border border-slate-700 rounded-lg shadow-2xl p-4"
+                >
+                  <div
+                    class="modal-header bg-slate-950 px-4 py-2 border-b border-slate-800 flex justify-between items-center text-amber-400 font-bold text-sm mb-3"
+                  >
+                    <span>Quest journal</span>
+                    <button
+                      onclick="game.closeModals()"
+                      class="text-slate-400 hover:text-white"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div class="p-2 space-y-3">
+                    <div
+                      class="font-bold text-amber-300 text-sm"
+                      id="quest-title"
+                    >
+                      The Shadow of Malakor
+                    </div>
+                    <p
+                      class="text-xs text-slate-300 leading-relaxed"
+                      id="quest-desc"
+                    >
+                      ...
+                    </p>
+                    <div
+                      class="bg-slate-950 p-2.5 rounded border border-slate-800 text-xs"
+                    >
+                      <span class="text-slate-400">Current Task:</span>
+                      <span
+                        id="quest-objective"
+                        class="text-amber-400 font-semibold block mt-1"
+                        >Talk to Elder Raymond</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- GAME OVER MODAL -->
+              <div id="gameover-modal" class="modal-overlay hidden">
+                <div
+                  class="modal-window max-w-sm w-full bg-slate-950 border-2 border-rose-600 rounded-lg shadow-2xl p-6 text-center space-y-4"
+                >
+                  <h2 class="text-2xl font-black text-rose-500 tracking-wider">
+                    YOU HAVE DIED
+                  </h2>
+                  <p class="text-xs text-slate-400">
+                    Your spirit wavers in the void... Will you rise again to
+                    defend Aethelgard?
+                  </p>
+                  <div class="pt-2 flex flex-col gap-2">
+                    <button
+                      onclick="game.respawnAtVillage()"
+                      class="w-full py-2 bg-rose-700 hover:bg-rose-600 text-white font-bold rounded text-xs"
+                    >
+                      Awaken in Oakhaven (Lose 30% Gold)
+                    </button>
+                    <button
+                      onclick="game.resetGame()"
+                      class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs"
+                    >
+                      Restart Adventure
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VICTORY MODAL -->
+              <div id="victory-modal" class="modal-overlay hidden">
+                <div
+                  class="modal-window max-w-md w-full bg-slate-900 border-2 border-amber-400 rounded-lg shadow-2xl p-6 text-center space-y-4"
+                >
+                  <div class="victory-emblem">✦</div>
+                  <h2 class="text-2xl font-black text-amber-400 tracking-wider">
+                    HERO OF AETHELGARD!
+                  </h2>
+                  <p class="text-xs text-slate-200 leading-relaxed">
+                    With Dread Lich Malakor banished and the Sacred Sun Relic
+                    returned, radiance bathes the realm once more! The townsfolk
+                    of Oakhaven sing praises of your courage across the
+                    centuries.
+                  </p>
+                  <div
+                    class="bg-slate-950 p-3 rounded border border-slate-800 text-xs text-amber-300"
+                  >
+                    Main Quest Completed! You may continue exploring and
+                    mastering your skills.
+                  </div>
+                  <button
+                    onclick="game.closeModals()"
+                    class="w-full py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded text-xs"
+                  >
+                    Continue Adventure
+                  </button>
+                </div>
+              </div>
+            </main>
+            <div class="world-bottom-bar">
+              <span class="zone-status"
+                ><span class="status-dot"></span
+                ><span id="zone-status">A moment of peace</span></span
+              ><span class="interaction-hint"
+                ><kbd>E</kbd> Interact <span class="control-divider">/</span>
+                <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
+              >
+            </div>
+          </div>
+          <div class="action-toolbar">
+            <div class="quick-slot-group">
+              <span class="toolbar-label">QUICK USE</span
+              ><button
+                class="quick-slot"
+                onclick="game.quickUse('potion_hp')"
+                title="Use Health Potion"
+                aria-label="Use Health Potion"
+              >
+                <canvas id="hp-item-icon" width="28" height="28"></canvas
+                ><span>Health potion</span><b id="quick-hp-count">2</b></button
+              ><button
+                class="quick-slot"
+                onclick="game.quickUse('potion_mp')"
+                title="Use Mana Potion"
+                aria-label="Use Mana Potion"
+              >
+                <canvas id="mp-item-icon" width="28" height="28"></canvas
+                ><span>Mana potion</span><b id="quick-mp-count">1</b>
+              </button>
+            </div>
+            <div class="toolbar-buttons">
+              <button
+                class="secondary-button"
+                onclick="game.restAtVillage()"
+                title="Restore HP and MP in Oakhaven"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-fire" /></svg
+                ><span>Rest</span></button
+              ><button class="primary-button" onclick="game.saveGame()">
+                <svg class="icon" aria-hidden="true"><use href="#i-save" /></svg
+                ><span>Save game</span>
+              </button>
+            </div>
+          </div>
+          <section class="activity-panel">
+            <div class="activity-heading">
+              <span
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-book" />
+                </svg>
+                ADVENTURE LOG</span
+              ><span class="live-label"><i></i> LIVE</span>
+            </div>
+            <div id="activity-log" aria-live="polite">
+              <div class="activity-row">
+                <span class="log-bullet">◆</span>
+                <p>A new chapter begins. Welcome to Oakhaven, traveler.</p>
+                <span class="log-tag">JOURNEY</span>
+              </div>
+            </div>
+          </section>
+          <div id="virtual-controls">
+            <div class="d-pad">
+              <span></span
+              ><button id="btn-up" class="d-btn" aria-label="Move up">▲</button
+              ><span></span
+              ><button id="btn-left" class="d-btn" aria-label="Move left">
+                ◀</button
+              ><span class="d-center">◆</span
+              ><button id="btn-right" class="d-btn" aria-label="Move right">
+                ▶</button
+              ><span></span
+              ><button id="btn-down" class="d-btn" aria-label="Move down">
+                ▼
+              </button>
+            </div>
+            <div class="action-pad">
+              <button id="btn-action" class="touch-action">ACT</button
+              ><button id="btn-menu" class="touch-menu">BAG</button>
+            </div>
+          </div>
+        </section>
+        <aside class="quest-column">
+          <section class="panel quest-panel">
+            <div class="panel-label">
+              QUEST TRACKER
+              <button
+                class="text-icon-button"
+                onclick="game.toggleQuestModal()"
+                aria-label="Open quest journal"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-book" />
+                </svg>
+              </button>
+            </div>
+            <div class="quest-category">
+              <span class="tiny-diamond">◆</span> MAIN STORY
+            </div>
+            <h3>The Shadow<br />of Malakor</h3>
+            <p class="quest-summary">
+              A darkness stirs in the north. Answer the call of Aethelgard.
+            </p>
+            <div class="quest-task">
+              <span class="task-circle"></span>
+              <div>
+                <strong id="hud-quest-obj">Talk to Elder Raymond</strong
+                ><span id="quest-location">Oakhaven Village</span>
+              </div>
+            </div>
+            <div class="quest-progress" id="quest-stage-dots">
+              <i class="current"></i><i></i><i></i><i></i><i></i>
+            </div>
+            <button class="journal-link" onclick="game.toggleQuestModal()">
+              Open quest journal
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-chevron" />
+              </svg>
+            </button>
+          </section>
+          <section class="panel region-panel">
+            <div class="panel-label">
+              THE SURROUNDINGS
+              <button
+                class="text-icon-button"
+                onclick="game.openWorldMap()"
+                aria-label="Open world map"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-expand" />
+                </svg>
+              </button>
+            </div>
+            <div class="minimap-wrap">
+              <canvas
+                id="minimap"
+                width="240"
+                height="176"
+                aria-label="Local area map"
+              ></canvas
+              ><span class="mini-north">N</span
+              ><span class="mini-coordinates" id="mini-coords">24 × 20</span>
+            </div>
+            <div class="map-legend">
+              <span><i class="legend-you"></i>You</span
+              ><span><i class="legend-npc"></i>Villager</span
+              ><span><i class="legend-exit"></i>Exit</span>
+            </div>
+            <button class="journal-link" onclick="game.openWorldMap()">
+              Explore world map
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-chevron" />
+              </svg>
+            </button>
+          </section>
+          <section class="bounty-card">
+            <div class="bounty-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-sword" /></svg>
+            </div>
+            <div class="bounty-content">
+              <span class="eyebrow">VILLAGE BOUNTY</span>
+              <h4>A safer woodland</h4>
+              <p>Defeat woodland creatures</p>
+              <div class="bounty-bottom">
+                <span id="bounty-progress">0 / 3 defeated</span
+                ><span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-coin" />
+                  </svg>
+                  75</span
+                >
+              </div>
+              <button
+                id="bounty-claim"
+                class="claim-button hidden"
+                onclick="game.claimBounty()"
+              >
+                Claim reward
+              </button>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <footer class="site-footer">
+        <span
+          ><span class="footer-star">✦</span> Not all who wander are lost. Some
+          are just finding their story.</span
+        >
+        <div>
+          <span class="status-dot"></span> Single player
+          <span class="footer-divider">·</span> v2.0
+          <span class="footer-divider">·</span
+          ><button onclick="game.openHelp()">Help & controls</button>
+        </div>
+      </footer>
+    </div>
+    <div id="announcer" class="sr-only" aria-live="polite"></div>
+    <script src="js/audio.js"></script>
+    <script src="js/sprites.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/persistence.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
